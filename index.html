@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5f7fb">
   <title>SkillBridge | Learning dashboard</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -178,7 +178,7 @@
                 <label class="field-label">Anonymous learner ID<input id="assessment-learner" name="learner" maxlength="40" value="Demo Learner 01" required></label>
                 <label class="field-label">Class<select id="assessment-class" name="class"><option>Class 8</option><option>Class 9</option><option>Class 6</option><option>Class 7</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
                 <label class="field-label">Subject<select id="assessment-subject" name="subject"><option>Science</option><option>Mathematics</option><option>Computer Science</option><option>Hindi</option><option>English</option><option>Social Science</option></select></label>
-                <label class="field-label">Topic<input id="assessment-topic" name="topic" maxlength="80" value="Cell structure and function" required></label>
+                <label class="field-label">Topic<input id="assessment-topic" name="topic" list="assessment-topic-suggestions" maxlength="80" value="Cell structure and function" required><datalist id="assessment-topic-suggestions"></datalist><small>NCERT topic suggestions for the selected class and subject; check your textbook edition.</small></label>
                 <label class="field-label">Marks obtained<input id="assessment-marks" name="marks" type="number" min="0" max="100000" step="0.5" value="10" required></label>
                 <label class="field-label">Maximum marks<input id="assessment-total" name="total" type="number" min="0.5" max="100000" step="0.5" value="15" required></label>
                 <label class="field-label field-full">Learning language<select id="assessment-language" name="language"><option value="Bilingual">Hindi + English</option><option value="English">English</option><option value="Hindi">Hindi</option></select></label>
@@ -187,9 +187,7 @@
               <fieldset class="concept-fieldset">
                 <legend>Verified concepts to revisit <span>(optional)</span></legend>
                 <p>Select only concepts confirmed from question-level evidence.</p>
-                <label class="check-option"><input type="checkbox" name="concept" value="Cell discovery"><span>Cell discovery</span></label>
-                <label class="check-option"><input type="checkbox" name="concept" value="Nucleus and cell control"><span>Nucleus and cell control</span></label>
-                <label class="check-option"><input type="checkbox" name="concept" value="Cell structures"><span>Cell structures</span></label>
+                <div class="concept-options" id="concept-options"></div>
                 <label class="check-option"><input type="checkbox" name="concept" value="Other concept"><span>Other / teacher-selected concept</span></label>
               </fieldset>
               <div class="form-actions"><button class="button button-primary" type="submit">Generate learning plan <span aria-hidden="true">→</span></button><span>Local browser demo · No data is submitted</span></div>

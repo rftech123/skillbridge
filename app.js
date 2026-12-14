@@ -36,6 +36,104 @@
     'Extension Learning': 'Extension',
   };
 
+  const curriculumSuggestions = {
+    'Class 6': {
+      Science: { topics: ['Diversity in the Living World', 'Materials Around Us', 'Exploring Magnets'], concepts: ['Grouping living things by shared features', 'Material properties and uses', 'Magnetic and non-magnetic materials'] },
+      Mathematics: { topics: ['Patterns in Mathematics', 'Lines and Angles', 'Fractions'], concepts: ['Number and shape patterns', 'Types of angles', 'Equivalent fractions'] },
+      'Computer Science': { topics: ['Digital Devices and Safety', 'Algorithms and Instructions', 'Block-Based Programming'], concepts: ['Input, process, and output', 'Sequencing and clear instructions', 'Testing and debugging a program'] },
+      Hindi: { topics: ['पठन-बोध और मुख्य विचार', 'शब्द-भंडार और व्याकरण', 'अनुच्छेद लेखन'], concepts: ['मुख्य विचार और सहायक विवरण', 'संज्ञा और सर्वनाम', 'वाक्य रचना और विराम-चिह्न'] },
+      English: { topics: ['Reading Comprehension', 'Vocabulary and Context Clues', 'Sentence and Paragraph Writing'], concepts: ['Main idea and supporting details', 'Word meaning from context', 'Complete sentences and paragraph order'] },
+      'Social Science': { topics: ['Locating Places on Earth', 'Oceans and Continents', 'Early Human Societies'], concepts: ['Reading maps and directions', 'Continents and oceans', 'Sources and evidence about the past'] },
+    },
+    'Class 7': {
+      Science: { topics: ['Nutrition in Plants and Animals', 'Heat and Temperature', 'Motion and Time'], concepts: ['Modes of nutrition', 'Heat transfer and temperature', 'Distance, time, and speed'] },
+      Mathematics: { topics: ['Integers and Rational Numbers', 'Simple Equations', 'Lines and Angles'], concepts: ['Operations with signed numbers', 'Forming and solving equations', 'Angle relationships'] },
+      'Computer Science': { topics: ['Computational Thinking', 'Scratch and Events', 'Data and Online Safety'], concepts: ['Breaking a problem into steps', 'Events, loops, and conditions', 'Personal data and safe sharing'] },
+      Hindi: { topics: ['पठन-बोध और सारांश', 'काल और क्रिया', 'पत्र और अनुच्छेद लेखन'], concepts: ['पाठ से प्रमाण सहित उत्तर', 'काल और क्रिया का मेल', 'लेखन का उद्देश्य और क्रम'] },
+      English: { topics: ['Reading for Inference', 'Grammar: Tenses and Verbs', 'Structured Paragraph Writing'], concepts: ['Inference from textual evidence', 'Verb forms and tense consistency', 'Topic sentences and supporting details'] },
+      'Social Science': { topics: ['Environment and Natural Resources', 'Delhi Sultanate and Regional Kingdoms', 'State Government and Equality'], concepts: ['Interactions between people and environment', 'Using sources to study medieval history', 'Roles and responsibilities in government'] },
+    },
+    'Class 8': {
+      Science: { topics: ['Cell structure and function', 'Microorganisms: Friend and Foe', 'Force and Pressure'], concepts: ['Cell parts and their functions', 'Useful and harmful microorganisms', 'Effects of force and pressure'] },
+      Mathematics: { topics: ['Rational Numbers', 'Linear Equations in One Variable', 'Squares and Square Roots'], concepts: ['Properties and operations of rational numbers', 'Solving and checking linear equations', 'Squares, square roots, and estimation'] },
+      'Computer Science': { topics: ['Algorithms and Flowcharts', 'Python: Variables and Decisions', 'Networks and Cyber Safety'], concepts: ['Representing a solution as steps', 'Variables, input, and conditional logic', 'Safe, responsible use of networks'] },
+      Hindi: { topics: ['गद्य-पद्य पठन और भावार्थ', 'समास और वाक्य-रचना', 'औपचारिक पत्र लेखन'], concepts: ['मुख्य भाव और पाठ-साक्ष्य', 'शब्द-रचना और वाक्य-शुद्धि', 'पत्र का प्रारूप और स्पष्ट उद्देश्य'] },
+      English: { topics: ['Reading Comprehension and Inference', 'Grammar: Voice and Reported Speech', 'Formal Letter Writing'], concepts: ['Inference supported by textual evidence', 'Active/passive voice and reported speech', 'Audience, purpose, and letter format'] },
+      'Social Science': { topics: ['Resources and Their Development', 'The Indian Constitution and Parliament', 'The Making of the National Movement'], concepts: ['Types and sustainable use of resources', 'Rights, representation, and institutions', 'Historical evidence and timelines'] },
+    },
+    'Class 9': {
+      Science: { topics: ['Matter in Our Surroundings', 'The Fundamental Unit of Life', 'Motion and Laws of Motion'], concepts: ['Particle model and states of matter', 'Cell organelles and their functions', 'Speed, velocity, and force'] },
+      Mathematics: { topics: ['Number Systems', 'Polynomials', 'Linear Equations in Two Variables'], concepts: ['Rational and irrational numbers', 'Terms, factors, and zeroes of polynomials', 'Solutions and graphical representation'] },
+      'Computer Science': { topics: ['Problem Solving with Algorithms', 'Python: Data Types and Control Flow', 'Data Representation and Networks'], concepts: ['Decomposition and algorithm design', 'Variables, types, selection, and iteration', 'How data is represented and transmitted'] },
+      Hindi: { topics: ['अपठित गद्यांश और काव्य-बोध', 'उपसर्ग, प्रत्यय और समास', 'तर्कपूर्ण अनुच्छेद लेखन'], concepts: ['निष्कर्ष के लिए पाठ-साक्ष्य', 'शब्द-निर्माण और अर्थ', 'दावे, कारण, और उदाहरण'] },
+      English: { topics: ['Evidence-Based Reading', 'Grammar: Modals and Clauses', 'Analytical Paragraph Writing'], concepts: ['Claims and evidence in a text', 'Modals and clause structure', 'Organizing a concise analysis'] },
+      'Social Science': { topics: ['The French Revolution', 'India: Size and Location', 'Democracy and Constitutional Design'], concepts: ['Causes and consequences of revolutions', 'Map scale, location, and extent', 'Constitutional values and representation'] },
+    },
+    'Class 10': {
+      Science: { topics: ['Chemical Reactions and Equations', 'Life Processes', 'Electricity'], concepts: ['Balancing equations and reaction types', 'Nutrition, respiration, and transport', 'Current, potential difference, and resistance'] },
+      Mathematics: { topics: ['Real Numbers', 'Pair of Linear Equations in Two Variables', 'Introduction to Trigonometry'], concepts: ['Prime factorization and irrationality', 'Algebraic and graphical solutions', 'Trigonometric ratios and applications'] },
+      'Computer Science': { topics: ['Python Functions and Collections', 'SQL and Relational Data', 'Networks and Cybersecurity'], concepts: ['Functions, lists, and dictionaries', 'Tables, keys, and basic queries', 'Threat awareness and safe practices'] },
+      Hindi: { topics: ['काव्य और गद्य का विश्लेषण', 'वाक्य-रूपांतरण और व्याकरण', 'औपचारिक लेखन और संपादन'], concepts: ['भाव, शिल्प, और पाठ-साक्ष्य', 'वाक्य-भेद और रूपांतरण', 'उद्देश्य के अनुसार स्पष्ट लेखन'] },
+      English: { topics: ['Literary Analysis and Evidence', 'Grammar: Reported Speech and Editing', 'Formal and Analytical Writing'], concepts: ['Theme, character, and textual evidence', 'Accurate reported speech and editing', 'Audience, structure, and supporting evidence'] },
+      'Social Science': { topics: ['Nationalism in India', 'Resources and Development', 'Power Sharing and Federalism'], concepts: ['Historical causes and perspectives', 'Resource planning and sustainability', 'Distribution of power across institutions'] },
+    },
+    'Class 11': {
+      Science: { topics: ['Units and Measurements', 'Structure of Atom', 'Cell: The Unit of Life'], concepts: ['Units, dimensions, and measurement uncertainty', 'Atomic models and electronic configuration', 'Cell structures and membrane-bound organelles'] },
+      Mathematics: { topics: ['Sets and Functions', 'Trigonometric Functions', 'Sequences and Series'], concepts: ['Set operations and notation', 'Radians, graphs, and identities', 'Patterns, terms, and summation'] },
+      'Computer Science': { topics: ['Computer Systems and Number Systems', 'Python Programming Fundamentals', 'Data Structures: Lists and Tuples'], concepts: ['Hardware, software, and data representation', 'Types, expressions, selection, and iteration', 'Sequence operations and problem solving'] },
+      Hindi: { topics: ['साहित्य-पाठ का विश्लेषण', 'अभिव्यक्ति और माध्यम', 'औपचारिक लेखन और तर्क'], concepts: ['संदर्भ, भाव, और साहित्यिक दृष्टि', 'माध्यम और संप्रेषण का उद्देश्य', 'तर्क, संरचना, और साक्ष्य'] },
+      English: { topics: ['Close Reading of Literary Texts', 'Writing for Purpose and Audience', 'Grammar in Context'], concepts: ['Interpretation supported by textual evidence', 'Audience, register, and organization', 'Sentence structure and grammatical choices'] },
+      'Social Science': { topics: ['Indian Constitution at Work', 'Physical Geography: Landforms', 'Economic Development and Statistics'], concepts: ['Constitutional institutions and rights', 'Processes shaping landforms', 'Interpreting data and economic indicators'] },
+    },
+    'Class 12': {
+      Science: { topics: ['Electrostatics', 'Chemical Kinetics', 'Reproduction and Genetics'], concepts: ['Electric fields and potential', 'Rate laws and factors affecting reaction rate', 'Inheritance, variation, and reproductive processes'] },
+      Mathematics: { topics: ['Relations and Functions', 'Matrices and Determinants', 'Calculus: Continuity and Differentiability'], concepts: ['Types and composition of relations/functions', 'Matrix operations and determinant properties', 'Limits, continuity, and derivatives'] },
+      'Computer Science': { topics: ['Python: Functions and File Handling', 'SQL and Database Concepts', 'Computer Networks and Cyber Safety'], concepts: ['Modular programming and file operations', 'Relational queries and data integrity', 'Network protocols, privacy, and security'] },
+      Hindi: { topics: ['साहित्यिक पाठों की आलोचनात्मक समझ', 'माध्यम, जनसंचार और भाषा', 'सृजनात्मक और औपचारिक लेखन'], concepts: ['व्याख्या और पाठ-आधारित तर्क', 'माध्यम, भाषा, और प्रभाव', 'शैली, उद्देश्य, और संपादन'] },
+      English: { topics: ['Critical Literary Interpretation', 'Article, Report, and Formal Writing', 'Integrated Reading and Evidence'], concepts: ['Theme and interpretation with evidence', 'Genre, audience, and formal register', 'Synthesis and evaluation of information'] },
+      'Social Science': { topics: ['Contemporary World Politics', 'Human Geography: People and Economy', 'Macroeconomics and Development'], concepts: ['Institutions and global interdependence', 'Population, resources, and spatial patterns', 'National income and development indicators'] },
+    },
+  };
+
+  const assessmentClass = document.getElementById('assessment-class');
+  const assessmentSubject = document.getElementById('assessment-subject');
+  const assessmentTopic = document.getElementById('assessment-topic');
+  const topicSuggestions = document.getElementById('assessment-topic-suggestions');
+  const conceptOptions = document.getElementById('concept-options');
+  let previousTopicSuggestions = [assessmentTopic.value];
+
+  function updateCurriculumSuggestions() {
+    const suggestions = curriculumSuggestions[assessmentClass.value]?.[assessmentSubject.value];
+    if (!suggestions) return;
+
+    const currentTopic = assessmentTopic.value.trim();
+    const replaceTopic = !currentTopic || previousTopicSuggestions.includes(currentTopic);
+    topicSuggestions.replaceChildren(...suggestions.topics.map((topic) => {
+      const option = document.createElement('option');
+      option.value = topic;
+      return option;
+    }));
+    if (replaceTopic) assessmentTopic.value = suggestions.topics[0];
+    previousTopicSuggestions = suggestions.topics;
+
+    conceptOptions.replaceChildren(...suggestions.concepts.map((concept) => {
+      const label = document.createElement('label');
+      label.className = 'check-option';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'concept';
+      input.value = concept;
+      const text = document.createElement('span');
+      text.textContent = concept;
+      label.append(input, text);
+      return label;
+    }));
+  }
+
+  assessmentClass.addEventListener('change', updateCurriculumSuggestions);
+  assessmentSubject.addEventListener('change', updateCurriculumSuggestions);
+  updateCurriculumSuggestions();
+
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   document.getElementById('time-greeting').textContent = greeting;
