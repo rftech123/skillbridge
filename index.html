@@ -1,1 +1,319 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkillBridge 2.0 | Public Demo & Analysis</title><style>:root{font-family:system-ui,Arial,sans-serif;color:#17233b;background:#f4f7fc}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#103c87,#177cc2);color:white;padding:32px max(20px,calc((100% - 1080px)/2))}h1{margin:0;font-size:2rem}header p{max-width:750px}main{max-width:1080px;margin:auto;padding:20px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 20px}button,.btn{background:#1357a6;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font:inherit}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #ffbc42;outline-offset:2px}.panel{background:white;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 2px 10px #173c7112}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{border:1px solid #d7e2f3;border-radius:10px;padding:15px}.muted{color:#4a5b71}.tag{display:inline-block;background:#e5f1ff;color:#124a85;border-radius:30px;padding:4px 9px;font-weight:650}.warn{background:#fff3d6;border-left:5px solid #d18b00;padding:12px;border-radius:5px}label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #8b9bb0;border-radius:7px;font:inherit}textarea{min-height:85px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce5f0}th{background:#edf4fc}.scroll{overflow-x:auto}.hidden{display:none}footer{text-align:center;padding:24px;color:#52627a}small{line-height:1.5}.status{font-weight:700;color:#195b31}@media(prefers-color-scheme:dark){:root{background:#111b2b;color:#e8f0ff}.panel,.card{background:#1b2940;border-color:#3c5271}.muted,footer{color:#c0cfe0}input,select,textarea{background:#15243a;color:white;border-color:#7489a6}th{background:#293e5d}.warn{color:#2d250f}td,th{border-color:#3a506f}}</style></head><body><header><h1>SkillBridge 2.0</h1><p>AI-assisted personalized learning | Public demonstration and assessment analysis</p><span class="tag">Class 8 • Computer Science • Hindi + English</span></header><main><div class="warn"><strong>Public demo, not a live school system.</strong> Analysis runs locally in your browser. No student data is uploaded, stored on a server, or sent to Microsoft Forms, Excel, Power Automate or Copilot Studio. Use anonymous identifiers only.</div><nav><button type="button" data-go="overview">Overview</button><button type="button" data-go="analyze">Analyze assessment</button><button type="button" data-go="lessons">Learning resources</button><button type="button" data-go="deployment">Deployment status</button></nav><section id="overview" class="panel"><h2>How SkillBridge works</h2><div class="grid"><div class="card"><h3>1. Assess</h3><p>Collect verified marks and missed concepts.</p></div><div class="card"><h3>2. Classify</h3><p>Foundation &lt;40%, Guided 40–&lt;70%, Extension ≥70%.</p></div><div class="card"><h3>3. Support</h3><p>Suggest bilingual practice matched to weak topics.</p></div><div class="card"><h3>4. Review</h3><p>Teacher approves content before delivery.</p></div></div><h3>Pilot example (illustrative only)</h3><p>Anonymous learner: <strong>12/20 = 60%</strong>, Guided Practice. Topics: portable storage, IPO cycle, optical media and printers.</p></section><section id="analyze" class="panel hidden"><h2>Assessment analyzer</h2><p class="muted">Enter verified scores. Weak topics are selected manually because a percentage alone cannot identify wrong answers.</p><div class="grid"><div><label for="learner">Anonymous learner ID</label><input id="learner" value="Demo-01" maxlength="40"></div><div><label for="marks">Marks obtained</label><input id="marks" type="number" min="0" max="100000" step="0.5" value="12"></div><div><label for="total">Total marks</label><input id="total" type="number" min="0.5" max="100000" step="0.5" value="20"></div></div><label for="topics">Verified weak topics (Ctrl/Command-click to select multiple)</label><select id="topics" multiple size="4"><option selected>Portable storage</option><option selected>Input-Process-Output cycle</option><option selected>Optical media</option><option selected>Printer technologies</option></select><p><button id="calculate" type="button">Analyze</button> <button id="export" type="button">Download anonymous report</button></p><div id="result" aria-live="polite" class="card"></div></section><section id="lessons" class="panel hidden"><h2>Learning resources</h2><div class="grid"><div class="card"><h3>Portable storage</h3><p>A USB flash drive transfers files between computers.</p><p lang="hi">USB फ्लैश ड्राइव से फाइलें एक कंप्यूटर से दूसरे कंप्यूटर में ले जा सकते हैं।</p></div><div class="card"><h3>IPO cycle</h3><p>Input → Processing → Output. Example: calculator keys → calculation → displayed result.</p><p lang="hi">इनपुट → प्रोसेसिंग → आउटपुट।</p></div><div class="card"><h3>Optical media</h3><p>Optical disc drives can read compatible CDs and DVDs.</p><p lang="hi">ऑप्टिकल डिस्क ड्राइव CD और DVD पढ़ सकती है।</p></div><div class="card"><h3>Printer technologies</h3><p>Dot-matrix impact printers can print multipart carbon-copy forms.</p><p lang="hi">डॉट-मैट्रिक्स प्रिंटर कार्बन कॉपी वाले फॉर्म छाप सकता है।</p></div></div><h3>Reassessment questions</h3><ol><li>Which device can carry files between computers?</li><li>What is the correct IPO sequence?</li><li>Name two optical storage media.</li><li>Which printer is suitable for multipart carbon-copy forms?</li><li>Explain one difference between optical and magnetic storage.</li></ol><p class="warn">All learning content is a draft for teacher review.</p></section><section id="deployment" class="panel hidden"><h2>Implementation status</h2><div class="scroll"><table><thead><tr><th>Component</th><th>Status</th></tr></thead><tbody><tr><td>Excel workbook and formulas</td><td>Prepared</td></tr><tr><td>Power Automate flow</td><td>Created by user; live configuration unverified</td></tr><tr><td>Scoring and topic detection</td><td>Configuration specification prepared; not connected</td></tr><tr><td>Copilot Studio agent</td><td>Instructions prepared; not deployed</td></tr><tr><td>Teacher approval and delivery</td><td>Configuration prepared; not activated</td></tr><tr><td>This public analysis page</td><td>Working offline demo</td></tr></tbody></table></div><p>For actual deployment, connect verified quiz results, Excel Online (Business), teacher approvals, and a reviewed Copilot Studio agent in the school's Microsoft 365 tenant. Do not expose identifiable student records publicly.</p></section></main><footer>SkillBridge 2.0 • Educational demonstration • No server-side storage</footer><script>(()=>{const root=document;const sections=['overview','analyze','lessons','deployment'];root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{sections.forEach(id=>root.getElementById(id).classList.toggle('hidden',id!==b.dataset.go));}));let report=null;function analyze(){const m=Number(root.getElementById('marks').value),t=Number(root.getElementById('total').value),id=root.getElementById('learner').value.trim().slice(0,40)||'Anonymous';const out=root.getElementById('result');if(!Number.isFinite(m)||!Number.isFinite(t)||!root.getElementById('marks').value||!root.getElementById('total').value||t<=0||m<0||m>t||t>100000){out.textContent='Enter valid marks: total greater than zero, and marks between zero and total.';report=null;return;}const pct=m/t*100;const pathway=pct<40?'Foundation Support':pct<70?'Guided Practice':'Extension Learning';const topics=[...root.getElementById('topics').selectedOptions].map(o=>o.value);report={anonymousLearner:id,marksObtained:m,totalMarks:t,percentage:Number(pct.toFixed(1)),pathway,verifiedWeakTopics:topics,teacherApproval:'Pending',note:'Local demo only; no external submission'};out.replaceChildren();const h=root.createElement('h3');h.textContent=id+': '+pct.toFixed(1)+'%';out.append(h);const p=root.createElement('p');p.textContent='Learning pathway: '+pathway;out.append(p);const q=root.createElement('p');q.textContent='Verified weak topics: '+(topics.join(', ')||'None supplied; diagnosis pending');out.append(q);const a=root.createElement('p');a.className='status';a.textContent='Teacher approval: Pending';out.append(a);}root.getElementById('calculate').addEventListener('click',analyze);root.getElementById('export').addEventListener('click',()=>{analyze();if(!report)return;const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=root.createElement('a');a.href=url;a.download='skillbridge_anonymous_analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});analyze();})();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SkillBridge is a browser-only demo dashboard for assessment-led, experiential learning.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>SkillBridge | Learning dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" data-view="overview" aria-label="SkillBridge overview">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span><strong>skillbridge</strong><small>LEARNING STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-link active" type="button" data-view="overview" aria-current="page"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" type="button" data-view="learners"><span class="nav-icon">♧</span>Learners<span class="nav-count">10</span></button>
+        <button class="nav-link" type="button" data-view="assessments"><span class="nav-icon">▤</span>Assessments</button>
+        <button class="nav-link" type="button" data-view="progress"><span class="nav-icon">↗</span>Progress review</button>
+        <button class="nav-link" type="button" data-view="pathways"><span class="nav-icon">◇</span>Learning pathways</button>
+        <button class="nav-link" type="button" data-view="classroom"><span class="nav-icon">▦</span>Classroom lab</button>
+        <button class="nav-link" type="button" data-view="insights"><span class="nav-icon">⌁</span>Insights & workflow</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">◉</span>
+          <strong>Private by design</strong>
+          <p>Demo data stays in this browser tab. Nothing is sent to a server.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar teacher-avatar">PK</span>
+          <span><strong>Teacher workspace</strong><small>Demo account</small></span>
+          <span class="profile-dots" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="demo-pill"><span class="live-dot"></span> DEMO ENVIRONMENT</span>
+          <button class="icon-button" id="help-button" type="button" aria-label="About this demo" title="About this demo">?</button>
+          <span class="avatar teacher-avatar top-avatar" aria-label="Teacher workspace">PK</span>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="view active-view" id="view-overview" aria-labelledby="overview-title">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow">MONDAY · DEMO COHORT</p>
+              <h1 id="overview-title">Good morning, Teacher <span class="wave">✦</span></h1>
+              <p class="subheading">A clearer view of where learners are — and what could help them next.</p>
+            </div>
+            <button class="button button-primary" type="button" data-open-view="assessments"><span aria-hidden="true">＋</span> Analyze an assessment</button>
+          </div>
+
+          <div class="notice-banner">
+            <span class="notice-symbol" aria-hidden="true">i</span>
+            <p><strong>Illustrative pilot data.</strong> The 10-response Cell quiz distribution comes from the project brief; learner IDs are synthetic. No real student records are shown.</p>
+            <button class="text-button" type="button" data-open-view="insights">How it works <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span>LEARNERS IN SAMPLE</span><span class="metric-icon icon-purple">♧</span></div>
+              <div class="metric-value">10</div>
+              <div class="metric-foot"><span class="metric-label">Cell · Science</span><span class="mini-tag">DEMO COHORT</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>COHORT AVERAGE</span><span class="metric-icon icon-blue">◒</span></div>
+              <div class="metric-value">76.7<span class="metric-unit">%</span></div>
+              <div class="metric-foot"><span class="metric-label">115 of 150 marks</span><span class="metric-note">15 marks each</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>READY TO EXTEND</span><span class="metric-icon icon-green">↗</span></div>
+              <div class="metric-value">5<span class="metric-unit"> learners</span></div>
+              <div class="metric-foot"><span class="metric-label">70% and above</span><span class="metric-note">50% of sample</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>TEACHER REVIEW</span><span class="metric-icon icon-amber">✓</span></div>
+              <div class="metric-value" id="review-count">10<span class="metric-unit"> pending</span></div>
+              <div class="metric-foot"><span class="metric-label">Recommendations need review</span><button class="inline-link" type="button" data-open-view="learners">Review learners →</button></div>
+            </article>
+          </div>
+
+          <div class="content-grid overview-grid">
+            <article class="surface chart-card">
+              <div class="section-heading">
+                <div><h2>Learning pathways</h2><p>Provisional support bands from the sample quiz</p></div>
+                <span class="subtle-chip">10 responses</span>
+              </div>
+              <div class="pathway-chart" role="img" aria-label="Foundation support: 1 learner; Guided practice: 4 learners; Extension learning: 5 learners">
+                <div class="pathway-row"><div class="pathway-name"><span class="legend-dot foundation-dot"></span><span>Foundation support</span><strong>1</strong></div><div class="bar-track"><span class="bar bar-foundation" style="width:10%"></span></div><span class="chart-percent">10%</span></div>
+                <div class="pathway-row"><div class="pathway-name"><span class="legend-dot guided-dot"></span><span>Guided practice</span><strong>4</strong></div><div class="bar-track"><span class="bar bar-guided" style="width:40%"></span></div><span class="chart-percent">40%</span></div>
+                <div class="pathway-row"><div class="pathway-name"><span class="legend-dot extension-dot"></span><span>Extension learning</span><strong>5</strong></div><div class="bar-track"><span class="bar bar-extension" style="width:50%"></span></div><span class="chart-percent">50%</span></div>
+              </div>
+              <div class="chart-footnote"><span class="legend-dot guided-dot"></span> Thresholds: below 40% · 40–&lt;70% · 70%+</div>
+            </article>
+
+            <article class="surface topic-card">
+              <div class="section-heading">
+                <div><h2>Focus concept</h2><p>From the Cell assessment notes</p></div>
+                <span class="topic-icon" aria-hidden="true">✳</span>
+              </div>
+              <div class="topic-highlight">
+                <span class="topic-kicker">REPORTED LEARNING GAP</span>
+                <h3>The nucleus as the cell’s control centre</h3>
+                <p>Use a labelled diagram and a quick explain-back before moving to the next challenge.</p>
+              </div>
+              <button class="button button-secondary button-full" type="button" data-open-view="pathways">Open learning pathways <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+
+          <div class="content-grid lower-grid">
+            <article class="surface table-card">
+              <div class="section-heading">
+                <div><h2>Recent assessment results</h2><p>Anonymous sample · Cell (कोशिका) · 15 marks</p></div>
+                <button class="inline-link" type="button" data-open-view="learners">View all learners →</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>LEARNER</th><th>SCORE</th><th>RESULT</th><th>LEARNING PATH</th><th></th></tr></thead>
+                  <tbody id="overview-learner-rows"></tbody>
+                </table>
+              </div>
+              <p class="table-caption">Synthetic IDs are used only to demonstrate the dashboard. Individual responses are not provided in the source materials.</p>
+            </article>
+            <article class="surface cycle-card">
+              <div class="section-heading"><div><h2>SkillBridge cycle</h2><p>A human-led learning loop</p></div></div>
+              <div class="cycle-list">
+                <div class="cycle-step"><span class="cycle-number">01</span><span><strong>Assess</strong><small>Use verified evidence</small></span><span class="cycle-check">✓</span></div>
+                <div class="cycle-step"><span class="cycle-number">02</span><span><strong>Understand</strong><small>Find concepts to revisit</small></span><span class="cycle-check">✓</span></div>
+                <div class="cycle-step"><span class="cycle-number">03</span><span><strong>Explore</strong><small>Practice, create, collaborate</small></span><span class="cycle-check">↗</span></div>
+                <div class="cycle-step"><span class="cycle-number">04</span><span><strong>Reflect</strong><small>Explain, verify, reassess</small></span><span class="cycle-check">○</span></div>
+              </div>
+              <p class="principle-quote">“AI should coach, not replace thinking.”</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-learners" aria-labelledby="learners-title" hidden>
+          <div class="page-heading heading-row">
+            <div><p class="eyebrow">DEMO COHORT · CELL (कोशिका)</p><h1 id="learners-title">Learner overview</h1><p class="subheading">Explore the sample results and review each suggested next step.</p></div>
+            <button class="button button-secondary" id="export-learners" type="button">↓ Export sample CSV</button>
+          </div>
+          <div class="notice-banner"><span class="notice-symbol" aria-hidden="true">i</span><p><strong>Source-grounded summary:</strong> 10 responses — one 0/15, four 10/15, and five 15/15. Names below are invented demo IDs, not source identities.</p></div>
+          <div class="surface learner-tools">
+            <label class="search-field"><span aria-hidden="true">⌕</span><input id="learner-search" type="search" placeholder="Search demo learner…" aria-label="Search demo learner"></label>
+            <label class="filter-field"><span>Learning path</span><select id="path-filter"><option value="all">All pathways</option><option value="Foundation Support">Foundation support</option><option value="Guided Practice">Guided practice</option><option value="Extension Learning">Extension learning</option></select></label>
+            <span class="results-count" id="learner-result-count">10 learners</span>
+          </div>
+          <div class="surface table-card full-table-card">
+            <div class="table-wrap">
+              <table class="wide-table">
+                <thead><tr><th>LEARNER ID</th><th>ASSESSMENT</th><th>SCORE</th><th>PATHWAY</th><th>NEXT STEP</th><th>TEACHER REVIEW</th><th></th></tr></thead>
+                <tbody id="learner-rows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="learner-empty" hidden>No learners match this search. Try another name or pathway.</div>
+          </div>
+          <div class="surface note-card"><strong>Assessment context</strong><p>The provided quiz included two scored questions: cell discovery (10 marks) and the cell’s control centre (5 marks). The brief reports a common gap around the nucleus; it does not include response-by-response answers.</p></div>
+        </section>
+
+        <section class="view" id="view-assessments" aria-labelledby="assessments-title" hidden>
+          <div class="page-heading"><p class="eyebrow">ASSESSMENT STUDIO</p><h1 id="assessments-title">Analyze an assessment</h1><p class="subheading">Turn verified marks and teacher-selected learning gaps into a differentiated next step.</p></div>
+          <div class="notice-banner"><span class="notice-symbol" aria-hidden="true">i</span><p>A score suggests a starting pathway; it cannot tell you which concept was missed. Select only gaps verified from the learner’s work.</p></div>
+          <div class="content-grid form-layout">
+            <form class="surface assessment-form" id="assessment-form">
+              <div class="form-section-title"><span class="form-step">01</span><div><h2>Assessment details</h2><p>Use an anonymous learner label for this public demo.</p></div></div>
+              <div class="form-grid">
+                <label class="field-label">Anonymous learner ID<input id="assessment-learner" name="learner" maxlength="40" value="Demo Learner 01" required></label>
+                <label class="field-label">Class<select id="assessment-class" name="class"><option>Class 8</option><option>Class 9</option><option>Class 6</option><option>Class 7</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+                <label class="field-label">Subject<select id="assessment-subject" name="subject"><option>Science</option><option>Mathematics</option><option>Computer Science</option><option>Hindi</option><option>English</option><option>Social Science</option></select></label>
+                <label class="field-label">Topic<input id="assessment-topic" name="topic" maxlength="80" value="Cell structure and function" required></label>
+                <label class="field-label">Marks obtained<input id="assessment-marks" name="marks" type="number" min="0" max="100000" step="0.5" value="10" required></label>
+                <label class="field-label">Maximum marks<input id="assessment-total" name="total" type="number" min="0.5" max="100000" step="0.5" value="15" required></label>
+                <label class="field-label field-full">Learning language<select id="assessment-language" name="language"><option value="Bilingual">Hindi + English</option><option value="English">English</option><option value="Hindi">Hindi</option></select></label>
+              </div>
+              <label class="compare-check"><input id="assessment-comparable" type="checkbox"><span><strong>Comparable reassessment</strong><small>Check only if the previous attempt tested the same objectives at a similar difficulty.</small></span></label>
+              <fieldset class="concept-fieldset">
+                <legend>Verified concepts to revisit <span>(optional)</span></legend>
+                <p>Select only concepts confirmed from question-level evidence.</p>
+                <label class="check-option"><input type="checkbox" name="concept" value="Cell discovery"><span>Cell discovery</span></label>
+                <label class="check-option"><input type="checkbox" name="concept" value="Nucleus and cell control"><span>Nucleus and cell control</span></label>
+                <label class="check-option"><input type="checkbox" name="concept" value="Cell structures"><span>Cell structures</span></label>
+                <label class="check-option"><input type="checkbox" name="concept" value="Other concept"><span>Other / teacher-selected concept</span></label>
+              </fieldset>
+              <div class="form-actions"><button class="button button-primary" type="submit">Generate learning plan <span aria-hidden="true">→</span></button><span>Local browser demo · No data is submitted</span></div>
+            </form>
+
+            <aside class="surface threshold-card">
+              <div class="section-heading"><div><h2>Support bands</h2><p>Provisional thresholds in the project brief</p></div><span class="threshold-icon" aria-hidden="true">⌁</span></div>
+              <div class="threshold-row"><span class="threshold-swatch foundation-swatch"></span><span><strong>Foundation support</strong><small>Below 40%</small></span><span class="threshold-arrow">→</span></div>
+              <div class="threshold-row"><span class="threshold-swatch guided-swatch"></span><span><strong>Guided practice</strong><small>40% to below 70%</small></span><span class="threshold-arrow">→</span></div>
+              <div class="threshold-row"><span class="threshold-swatch extension-swatch"></span><span><strong>Extension learning</strong><small>70% and above</small></span><span class="threshold-arrow">→</span></div>
+              <div class="warn-card"><strong>Teacher judgement stays in the loop</strong><p>Levels are temporary support suggestions — not fixed labels or a measure of a learner’s potential.</p></div>
+            </aside>
+          </div>
+          <div id="generated-plan" class="surface generated-plan" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="view" id="view-pathways" aria-labelledby="pathways-title" hidden>
+          <div class="page-heading"><p class="eyebrow">PERSONALIZED LEARNING</p><h1 id="pathways-title">Learning pathways</h1><p class="subheading">A practical next step for each learner — from supported foundations to independent challenges.</p></div>
+          <div class="pathway-cards">
+            <article class="surface pathway-detail foundation-detail">
+              <div class="pathway-detail-top"><span class="pathway-illustration foundation-illustration">01</span><span class="pathway-badge badge-foundation">BELOW 40%</span></div>
+              <h2>Foundation support</h2><p class="pathway-intro">Start with one clear idea, familiar examples, and small wins.</p>
+              <div class="pathway-divider"></div>
+              <span class="micro-label">LEARNING MOVES</span>
+              <ul><li>Explain one concept in simple, student-friendly language.</li><li>Use labelled visuals or a hands-on model.</li><li>Offer three guided questions with step-by-step hints.</li><li>Ask the learner to explain their thinking in their own words.</li></ul>
+              <div class="sample-task"><strong>Cell example</strong><p>Label a cell diagram. Find the nucleus, then describe one job it helps coordinate.</p></div>
+            </article>
+            <article class="surface pathway-detail guided-detail">
+              <div class="pathway-detail-top"><span class="pathway-illustration guided-illustration">02</span><span class="pathway-badge badge-guided">40% TO &lt;70%</span></div>
+              <h2>Guided practice</h2><p class="pathway-intro">Connect the core idea to examples, practice, and collaboration.</p>
+              <div class="pathway-divider"></div>
+              <span class="micro-label">LEARNING MOVES</span>
+              <ul><li>Revisit the essential concept with a worked example.</li><li>Use three application questions and discuss common mistakes.</li><li>Invite a pair or group to build, test, and explain an idea.</li><li>Recheck understanding before choosing the next activity.</li></ul>
+              <div class="sample-task"><strong>Cell example</strong><p>Compare the nucleus and cell membrane. Sketch a model and explain how their roles differ.</p></div>
+            </article>
+            <article class="surface pathway-detail extension-detail">
+              <div class="pathway-detail-top"><span class="pathway-illustration extension-illustration">03</span><span class="pathway-badge badge-extension">70% AND ABOVE</span></div>
+              <h2>Extension learning</h2><p class="pathway-intro">Take a strong foundation into a new, open-ended challenge.</p>
+              <div class="pathway-divider"></div>
+              <span class="micro-label">LEARNING MOVES</span>
+              <ul><li>Explore a real-world question or a less familiar context.</li><li>Plan and create a practical model, investigation, or project.</li><li>Use higher-order questions to compare and justify choices.</li><li>Reflect on what changed after testing the first idea.</li></ul>
+              <div class="sample-task"><strong>Cell example</strong><p>Build a plant-versus-animal cell comparison and explain how structures support different functions.</p></div>
+            </article>
+          </div>
+          <div class="surface language-note"><span class="language-symbol" aria-hidden="true">文</span><div><strong>Adapt the way in, not the learning goal.</strong><p>Provide a Hindi, English, or bilingual explanation as needed. For limited device access, use shared-device teams, paper diagrams, and unplugged activities.</p></div></div>
+        </section>
+
+        <section class="view" id="view-classroom" aria-labelledby="classroom-title" hidden>
+          <div class="page-heading"><p class="eyebrow">EXPLORE · CREATE · REFLECT</p><h1 id="classroom-title">Classroom lab</h1><p class="subheading">A 45-minute experiential lesson: short concept spark, active exploration, and a learner skill check.</p></div>
+          <div class="classroom-summary">
+            <div class="classroom-summary-copy"><span class="micro-label">TODAY’S DEMO LESSON</span><h2>How do cells keep living things working?</h2><p>Science · Class 8 · Cell structure and function</p><div class="classroom-tags"><span>Small-group learning</span><span>Shared devices</span><span>Hands-on first</span></div></div>
+            <div class="duration-ring"><strong>45</strong><span>MINUTES</span><small>8 + 25 + 12</small></div>
+          </div>
+          <div class="lesson-timeline">
+            <article class="surface lesson-stage">
+              <div class="stage-time"><span>01</span><strong>8 min</strong></div>
+              <div class="stage-body"><span class="stage-label">CONCEPT SPARK</span><h2>Start with a question</h2><p>Show a cell image or simple model. Ask: “If each part has a job, which part helps coordinate the cell’s activities?” Keep the introduction active and brief.</p><div class="teacher-prompt"><span>TRY ASKING</span>“What makes you think that? What evidence could help us check?”</div></div>
+              <button class="stage-check" type="button" data-stage="spark" aria-pressed="false">Mark complete</button>
+            </article>
+            <article class="surface lesson-stage">
+              <div class="stage-time"><span>02</span><strong>25 min</strong></div>
+              <div class="stage-body"><span class="stage-label">EXPLORE & CREATE</span><h2>Build, test, explain</h2><p>Teams create a labelled cell model with paper, classroom objects, or one shared device. Invite learners to compare the nucleus and membrane, check their ideas, and revise the model.</p><div class="activity-options"><span><b>With a device</b> Find and verify a labelled diagram.</span><span><b>Unplugged</b> Draw, label, and model cell parts together.</span></div></div>
+              <button class="stage-check" type="button" data-stage="explore" aria-pressed="false">Mark complete</button>
+            </article>
+            <article class="surface lesson-stage">
+              <div class="stage-time"><span>03</span><strong>12 min</strong></div>
+              <div class="stage-body"><span class="stage-label">SKILL CHECK & REFLECT</span><h2>Show your reasoning</h2><p>Ask learners to identify a structure, describe its role, and explain how they checked their answer. End with a short reassessment or exit ticket.</p><div class="teacher-prompt"><span>REFLECTION</span>“What did you change after testing your first idea?”</div></div>
+              <button class="stage-check" type="button" data-stage="reflect" aria-pressed="false">Mark complete</button>
+            </article>
+          </div>
+          <div class="lab-progress surface"><div><strong>Lesson preparation</strong><span id="lesson-progress-copy">0 of 3 stages ready</span></div><div class="progress-track"><span id="lesson-progress-bar"></span></div></div>
+          <p class="human-note"><span aria-hidden="true">✳</span> AI suggests. Humans question, validate, and decide. Any digital coach should offer hints before answers.</p>
+        </section>
+
+        <section class="view" id="view-insights" aria-labelledby="insights-title" hidden>
+          <div class="page-heading"><p class="eyebrow">HUMAN INTELLIGENCE LEADS</p><h1 id="insights-title">Insights & workflow</h1><p class="subheading">The SkillBridge model connects evidence, differentiated support, hands-on learning, and reflection.</p></div>
+          <div class="notice-banner"><span class="notice-symbol" aria-hidden="true">i</span><p><strong>Prototype, not a live integration.</strong> The agents and Microsoft 365 workflow below are design concepts from the documents — they are not deployed or connected here.</p></div>
+          <div class="workflow-strip">
+            <div><span>01</span><strong>Assessment</strong><small>Forms / verified work</small></div><span class="workflow-arrow">→</span>
+            <div><span>02</span><strong>Diagnosis</strong><small>Score + missed concepts</small></div><span class="workflow-arrow">→</span>
+            <div><span>03</span><strong>Personalize</strong><small>Teacher-reviewed support</small></div><span class="workflow-arrow">→</span>
+            <div><span>04</span><strong>Practice</strong><small>Make, test, explain</small></div><span class="workflow-arrow">→</span>
+            <div><span>05</span><strong>Reassess</strong><small>Compare like with like</small></div>
+          </div>
+          <div class="section-heading agents-heading"><div><h2>Proposed learning agents</h2><p>Helpful roles in a future, teacher-supervised workflow</p></div><span class="subtle-chip">DESIGN ONLY</span></div>
+          <div class="agent-grid">
+            <article class="surface agent-card"><span class="agent-number">01</span><span class="agent-icon agent-purple">⌕</span><h3>Curriculum mapper</h3><p>Organizes class, subject, topic, and learning objectives when verified.</p><span class="agent-status">PROPOSED</span></article>
+            <article class="surface agent-card"><span class="agent-number">02</span><span class="agent-icon agent-blue">▤</span><h3>Assessment analyzer</h3><p>Summarizes scores, question-level evidence, and possible concepts to revisit.</p><span class="agent-status">PROPOSED</span></article>
+            <article class="surface agent-card"><span class="agent-number">03</span><span class="agent-icon agent-amber">◇</span><h3>Differentiation coach</h3><p>Suggests a temporary pathway with hints, examples, and practice.</p><span class="agent-status">PROPOSED</span></article>
+            <article class="surface agent-card"><span class="agent-number">04</span><span class="agent-icon agent-green">▧</span><h3>Study guide creator</h3><p>Drafts an age-appropriate summary, worksheet, and reassessment.</p><span class="agent-status">PROPOSED</span></article>
+            <article class="surface agent-card"><span class="agent-number">05</span><span class="agent-icon agent-pink">▨</span><h3>Infographic designer</h3><p>Plans visual explanations that can also be printed for offline use.</p><span class="agent-status">PROPOSED</span></article>
+            <article class="surface agent-card"><span class="agent-number">06</span><span class="agent-icon agent-indigo">↗</span><h3>Progress monitor</h3><p>Compares equivalent assessments and flags when evidence is incomplete.</p><span class="agent-status">PROPOSED</span></article>
+          </div>
+          <div class="content-grid implementation-grid">
+            <article class="surface implementation-card"><div class="section-heading"><div><h2>Implementation map</h2><p>Where the concept stands today</p></div></div>
+              <div class="implementation-row"><span class="implementation-dot green-dot"></span><span><strong>Dashboard demo</strong><small>Static, browser-only prototype</small></span><span class="status-chip status-demo">AVAILABLE</span></div>
+              <div class="implementation-row"><span class="implementation-dot amber-dot"></span><span><strong>Microsoft Forms / Excel</strong><small>Source materials describe a proposed workflow</small></span><span class="status-chip status-plan">NOT CONNECTED</span></div>
+              <div class="implementation-row"><span class="implementation-dot amber-dot"></span><span><strong>Power Automate / Copilot Studio</strong><small>Configuration ideas only; deployment unverified</small></span><span class="status-chip status-plan">NOT DEPLOYED</span></div>
+              <div class="implementation-row"><span class="implementation-dot slate-dot"></span><span><strong>Teacher approval and delivery</strong><small>Shown as a demo review step</small></span><span class="status-chip status-review">MANUAL</span></div>
+            </article>
+            <article class="surface principles-card"><span class="principle-star">✳</span><span class="micro-label">OUR GUIDING PRINCIPLE</span><h2>Human intelligence leads.<br>AI supports.</h2><p>Students question, verify, test, and reflect. Teachers use professional judgement before acting on any recommendation.</p><div class="principle-signature">AI SUGGESTS <span>·</span> HUMANS DECIDE</div></article>
+          </div>
+          <div class="privacy-footer"><strong>Privacy note</strong><span>This public demo uses synthetic labels and sample aggregate scores only. Do not enter identifiable student information. Data entered in the analyzer is held in temporary page memory and disappears when this page is refreshed or closed.</span></div>
+        </section>
+
+        <section class="view" id="view-progress" aria-labelledby="progress-title" hidden>
+          <div class="page-heading"><p class="eyebrow">EVIDENCE, NOT ASSUMPTIONS</p><h1 id="progress-title">Progress review</h1><p class="subheading">Compare only equivalent assessments. This demo will not infer growth without a prior result.</p></div>
+          <div class="content-grid progress-grid">
+            <article class="surface progress-summary"><span class="metric-icon icon-blue">↗</span><span class="micro-label">DEMO COHORT</span><h2>One assessment snapshot</h2><p>Source materials provide one Cell quiz distribution. No earlier comparable results were included.</p><div class="no-trend"><span>—</span><strong>Trend not available</strong><small>No baseline assessment supplied</small></div></article>
+            <article class="surface progress-summary"><span class="metric-icon icon-purple">◷</span><span class="micro-label">THIS SESSION</span><h2>Practice attempts</h2><p>Compare only after confirming the same learner, class, subject, topic, maximum marks, objectives, and similar difficulty.</p><div class="session-attempts" id="session-attempts"><span>0</span><strong>practice assessments</strong></div></article>
+          </div>
+          <article class="surface table-card progress-history"><div class="section-heading"><div><h2>Session assessment history</h2><p>Temporary browser memory only · cleared when you close or reload this page</p></div><button class="text-button" type="button" data-open-view="assessments">＋ Add assessment</button></div><div class="empty-state" id="history-empty">No practice assessments yet. Generate one from Assessment Studio to see it here.</div><div class="table-wrap" id="history-table-wrap" hidden><table><thead><tr><th>LEARNER ID</th><th>TOPIC</th><th>RESULT</th><th>PATHWAY</th><th>COMPARISON</th></tr></thead><tbody id="history-rows"></tbody></table></div></article>
+        </section>
+      </main>
+      <footer class="app-footer"><span>SkillBridge Learning Studio <span class="footer-dot">·</span> Browser-only demo</span><span>Human intelligence leads <span class="footer-dot">·</span> AI supports</span></footer>
+    </div>
+  </div>
+
+  <dialog id="about-dialog" class="about-dialog">
+    <div class="dialog-heading"><span class="brand-mark" aria-hidden="true">s</span><button class="icon-button" id="close-help" type="button" aria-label="Close dialog">×</button></div>
+    <p class="eyebrow">ABOUT THIS PROTOTYPE</p><h2>SkillBridge is a demo, not a connected school system.</h2>
+    <p>It demonstrates how verified assessment evidence could lead to teacher-reviewed, personalized and experiential learning. It does not connect to Forms, Excel, Teams, Power Automate, or Copilot Studio.</p>
+    <div class="dialog-callout"><strong>Keep learner data private.</strong><span>Use anonymous demo IDs only. Nothing entered here is saved to a server.</span></div>
+    <button class="button button-primary button-full" id="close-help-button" type="button">Got it</button>
+  </dialog>
+</body>
+</html>
