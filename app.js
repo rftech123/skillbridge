@@ -36,6 +36,10 @@
     'Extension Learning': 'Extension',
   };
 
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('time-greeting').textContent = greeting;
+
   const getPathway = (score, total) => {
     const percent = score / total * 100;
     if (percent < 40) return 'Foundation Support';
